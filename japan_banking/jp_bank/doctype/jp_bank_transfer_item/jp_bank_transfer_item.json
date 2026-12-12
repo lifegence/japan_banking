@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "creation": "2026-12-12 20:00:00.000000",
+ "modified": "2026-12-12 20:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Bank Transfer Item",
+ "module": "JP Bank",
+ "engine": "InnoDB",
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "party_type",
+  "party",
+  "party_bank_account",
+  "amount",
+  "invoices",
+  "payment_entry"
+ ],
+ "fields": [
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Link",
+   "label": "相手の種類",
+   "options": "DocType",
+   "reqd": 1,
+   "default": "Supplier"
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "label": "相手",
+   "options": "party_type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "party_bank_account",
+   "fieldtype": "Link",
+   "label": "振込先の口座",
+   "options": "Bank Account",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "振込金額",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "invoices",
+   "fieldtype": "Small Text",
+   "label": "支払う請求書",
+   "description": "購入請求書の番号。1 行に 1 つ"
+  },
+  {
+   "fieldname": "payment_entry",
+   "fieldtype": "Link",
+   "label": "支払伝票",
+   "options": "Payment Entry",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "permissions": [],
+ "states": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "index_web_pages_for_search": 0
+}

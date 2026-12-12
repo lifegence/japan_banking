@@ -1,0 +1,195 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:BT-{transfer_date}-{###}",
+ "naming_rule": "Expression",
+ "creation": "2026-12-12 20:00:00.000000",
+ "modified": "2026-12-12 20:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Bank Transfer",
+ "module": "JP Bank",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "track_changes": 1,
+ "sort_field": "transfer_date",
+ "sort_order": "DESC",
+ "field_order": [
+  "company",
+  "bank_account",
+  "transfer_type",
+  "column_break_1",
+  "transfer_date",
+  "due_upto",
+  "amended_from",
+  "section_items",
+  "items",
+  "section_total",
+  "total_count",
+  "column_break_2",
+  "total_amount",
+  "section_file",
+  "file_url"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "振込元の口座",
+   "options": "Bank Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "transfer_type",
+   "fieldtype": "Select",
+   "label": "種別",
+   "options": "総合振込\n給与振込\n賞与振込",
+   "default": "総合振込",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transfer_date",
+   "fieldtype": "Date",
+   "label": "振込日",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "due_upto",
+   "fieldtype": "Date",
+   "label": "支払期日がこの日までの請求書",
+   "description": "「支払予定を取得」で使う。空欄なら振込日"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "JP Bank Transfer",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "section_items",
+   "fieldtype": "Section Break",
+   "label": "振込先"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "振込先",
+   "options": "JP Bank Transfer Item"
+  },
+  {
+   "fieldname": "section_total",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_count",
+   "fieldtype": "Int",
+   "label": "件数",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "合計金額",
+   "read_only": 1,
+   "in_list_view": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "section_file",
+   "fieldtype": "Section Break",
+   "label": "振込データ"
+  },
+  {
+   "fieldname": "file_url",
+   "fieldtype": "Data",
+   "label": "振込データのファイル",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "states": [],
+ "index_web_pages_for_search": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0,
+   "cancel": 0,
+   "amend": 0
+  }
+ ],
+ "description": "全銀フォーマットの振込データ（総合振込・給与振込・賞与振込）"
+}
