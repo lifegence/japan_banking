@@ -1,0 +1,221 @@
+{
+ "actions": [],
+ "autoname": "field:bank_account",
+ "naming_rule": "By fieldname",
+ "creation": "2026-12-13 15:00:00.000000",
+ "modified": "2026-12-13 15:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Bank Feed",
+ "module": "JP Bank",
+ "engine": "InnoDB",
+ "custom": 0,
+ "istable": 0,
+ "is_submittable": 0,
+ "track_changes": 1,
+ "description": "明細の自動取得（口座ごと）",
+ "field_order": [
+  "bank_account",
+  "company",
+  "provider",
+  "provider_key",
+  "enabled",
+  "column_break_1",
+  "sync_from",
+  "interval_hours",
+  "overlap_days",
+  "auto_reconcile",
+  "section_connection",
+  "external_account_id",
+  "access_token",
+  "demo_data",
+  "section_status",
+  "last_run",
+  "last_status",
+  "last_count",
+  "column_break_2",
+  "last_synced_until",
+  "cursor",
+  "last_error"
+ ],
+ "fields": [
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "口座",
+   "options": "Bank Account",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "fetch_from": "bank_account.company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "label": "取得元",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "明細の連携サービス。契約した連携サービスの取得元をアプリに加えると選べるようになる"
+  },
+  {
+   "fieldname": "provider_key",
+   "fieldtype": "Data",
+   "label": "取得元の識別子",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "自動で取得する",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sync_from",
+   "fieldtype": "Date",
+   "label": "取得の開始日",
+   "reqd": 1,
+   "description": "この日以降の明細を取り込む（前の明細はファイルで取り込んだものと重ならないように）"
+  },
+  {
+   "fieldname": "interval_hours",
+   "fieldtype": "Int",
+   "label": "取得の間隔（時間）",
+   "default": "24"
+  },
+  {
+   "fieldname": "overlap_days",
+   "fieldtype": "Int",
+   "label": "重ねて取得する日数",
+   "default": "3",
+   "description": "遅れて反映される明細に備えて、前回の終了日から何日さかのぼって取得するか（重複は登録しない）"
+  },
+  {
+   "fieldname": "auto_reconcile",
+   "fieldtype": "Check",
+   "label": "取得した入金を消し込む",
+   "default": "1",
+   "description": "振込依頼人名（カナ）と金額で、得意先と売上請求書に照合して入金伝票を作る"
+  },
+  {
+   "fieldname": "section_connection",
+   "fieldtype": "Section Break",
+   "label": "接続情報"
+  },
+  {
+   "fieldname": "external_account_id",
+   "fieldtype": "Data",
+   "label": "連携サービスの口座 ID"
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Password",
+   "label": "アクセストークン",
+   "description": "暗号化して保存する。画面には表示しない"
+  },
+  {
+   "fieldname": "demo_data",
+   "fieldtype": "Code",
+   "label": "テスト用の明細",
+   "options": "JSON",
+   "depends_on": "eval:doc.provider=='テスト用（架空の明細）'",
+   "description": "例：[{\"id\": \"1\", \"date\": \"2026-12-01\", \"deposit\": 11000, \"payer_name\": \"ｶ)ﾃｽﾄｼﾖｳｼﾞ\"}]"
+  },
+  {
+   "fieldname": "section_status",
+   "fieldtype": "Section Break",
+   "label": "取得の記録"
+  },
+  {
+   "fieldname": "last_run",
+   "fieldtype": "Datetime",
+   "label": "最後に取得した日時",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_status",
+   "fieldtype": "Data",
+   "label": "結果",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_count",
+   "fieldtype": "Int",
+   "label": "登録した明細の数",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_synced_until",
+   "fieldtype": "Date",
+   "label": "取得済みの最終日",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cursor",
+   "fieldtype": "Data",
+   "label": "取得元の続きの位置",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "エラー",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 1
+  }
+ ],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}
