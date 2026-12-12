@@ -23,6 +23,13 @@ CUSTOM_FIELDS = {
 		dict(fieldname="jp_requester_code", fieldtype="Data", label="依頼人コード（委託者コード）", insert_after="jp_holder_kana", length=10,
 			depends_on="is_company_account", description="自社の口座だけ。銀行との契約で決まる 10 桁"),
 	],
+	"Company": [
+		dict(fieldname="jp_banking_section", fieldtype="Section Break", label="入金の消込", insert_after="default_receivable_account", collapsible=1),
+		dict(fieldname="jp_transfer_fee_account", fieldtype="Link", label="振込手数料の科目", options="Account", insert_after="jp_banking_section",
+			description="得意先が振込手数料を差し引いて入金したときの差額を計上する科目（支払手数料など）"),
+		dict(fieldname="jp_transfer_fee_tolerance", fieldtype="Currency", label="振込手数料とみなす差額の上限", insert_after="jp_transfer_fee_account",
+			options="default_currency", description="入金額が請求額より少なく、差がこの額以内なら振込手数料として消し込む。0 なら金額が一致したものだけ"),
+	],
 	"Customer": [
 		dict(fieldname="jp_payer_kana", fieldtype="Small Text", label="振込名義（カナ）", insert_after="customer_name",
 			description="入金明細の振込依頼人名と照合する。複数あれば 1 行に 1 つ"),

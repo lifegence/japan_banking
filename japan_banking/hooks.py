@@ -13,4 +13,7 @@ doc_events = {
 	"Bank": {"validate": "japan_banking.jp_bank.events.bank_validate"},
 	"Bank Account": {"validate": "japan_banking.jp_bank.events.bank_account_validate"},
 	"Customer": {"validate": "japan_banking.jp_bank.events.customer_validate"},
+	"Bank Transaction": {"validate": "japan_banking.jp_bank.deposits.bank_transaction_validate"},
 }
+
+doctype_list_js = {"Bank Transaction": "public/js/bank_transaction_list.js"}
